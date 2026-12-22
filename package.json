@@ -42,7 +42,7 @@
     "provenance": true
   },
   "dependencies": {
-    "ws": "^8.21.3"
+    "ws": "^8.23.2"
   },
   "peerDependencies": {
     "sockjs": "^0.3.24"
@@ -58,11 +58,15 @@
     "c8": "^12.0.0",
     "chai": "^6.3.0",
     "docdash": "^2.0.2",
-    "eslint": "^10.11.0",
-    "globals": "^17.12.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "jsdoc": "^4.0.5",
     "mocha": "^12.0.2",
     "sockjs": "^0.3.24",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "websocket-driver": "^0.8.3",
+    "uuid": "^11.1.1"
   }
 }
