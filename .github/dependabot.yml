@@ -1,28 +1,53 @@
 version: 2
+# Kept deliberately quiet: one monthly run per ecosystem, everything grouped,
+# at most a couple of open PRs. Security fixes are not delayed by the
+# schedule or cooldown, but they still arrive as one grouped PR.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 1
     # let a new release age before adopting it (hijacked releases are
     # usually yanked within days)
     cooldown:
       default-days: 7
+      semver-major-days: 30
     groups:
       actions:
         patterns: ["*"]
+
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+      time: "06:00"
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 2
     # let a new release age before adopting it (hijacked releases are
-    # usually yanked within days)
+    # usually yanked within days); majors wait longer for follow-up fixes
     cooldown:
       default-days: 7
+      semver-major-days: 30
     ignore:
       # @types/node follows the oldest supported Node.js ("engines": ">=20")
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     groups:
-      dev-dependencies:
-        dependency-type: development
+      # all minor/patch bumps (runtime and dev) in a single PR
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      # breaking upgrades together in a separate PR, so they don't block
+      # the routine one
+      npm-major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["major"]
+      # security fixes (incl. transitive ones) in one PR instead of one each
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
