@@ -19,6 +19,10 @@ updates:
     # usually yanked within days)
     cooldown:
       default-days: 7
+    ignore:
+      # @types/node follows the oldest supported Node.js ("engines": ">=20")
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: development

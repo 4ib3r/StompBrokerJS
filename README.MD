@@ -199,6 +199,12 @@ Options in `protocolConfig` (e.g. `maxPayload`, `perMessageDeflate`) take preced
   passed to `sockjs.createServer`; set `sockjs_url` to a pinned or self-hosted copy of sockjs-client (used by
   the iframe-based fallbacks), otherwise SockJS's own default is used. SockJS has text messages only and
   doesn't report queued data (no slow-consumer detection).
+  `sockjs` 0.3.24 (the latest release, no longer maintained) pins `websocket-driver@^0.7` and `uuid@^8`,
+  both with known vulnerabilities. The broker's test suite passes with the fixed versions, so pin them in
+  your application's `package.json`:
+  ```json
+  "overrides": { "websocket-driver": "^0.8.3", "uuid": "^11.1.1" }
+  ```
 * `transport: object`: any object with `onConnection(cb)` and `close()` (returning a Promise); `cb` is called
   with a connection (`send(data)`, `close(code, reason)`, `bufferedAmount`, `onMessage(cb(data, isBinary))`,
   `onClose(cb)`, `onError(cb)`, optionally `readyState`, 1 meaning open) and the http request, if there is one.
